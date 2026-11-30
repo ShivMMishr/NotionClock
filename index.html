@@ -7,139 +7,347 @@
 <title>Moonlit Clock</title>
 
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
+
+body{
+  margin:0;
+  background:transparent;
+  color:#eee6d2;
+  font-family:Georgia,serif;
+}
 
 .banner{
-  width:100%;height:205px;min-height:205px;max-height:205px;
-  position:relative;overflow:hidden;padding:12px 22px 7px;
-  border:1px solid #756e53;border-radius:13px;
+  width:100%;
+  height:205px;
+  min-height:205px;
+  max-height:205px;
+  position:relative;
+  overflow:hidden;
+  padding:10px 18px 6px;
+  border:1px solid #756e53;
+  border-radius:13px;
   background:linear-gradient(110deg,#19231f,#292722);
   box-shadow:inset 0 1px #ffffff15,0 7px 24px #0003;
 }
 
-.stars{position:absolute;inset:0;pointer-events:none}
-.star{position:absolute;color:#f6e8b9;text-shadow:0 0 5px #fff3b0}
+.stars{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.star{
+  position:absolute;
+  color:#f6e8b9;
+  text-shadow:0 0 5px #fff3b0;
+}
 
 .layout{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:30% 12% 58%;
-  align-items:center;height:155px;min-height:155px;max-height:155px;
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:30% 11% minmax(0,59%);
+  align-items:center;
+  height:157px;
+  min-height:0;
   overflow:hidden;
 }
 
 .clock-section{
-  display:flex;flex-direction:column;align-items:flex-start;
-  justify-content:center;padding-left:5%;min-width:0;
-}
-.time{
-  font-size:clamp(46px,4.6vw,63px);letter-spacing:5px;
-  line-height:1.1;font-variant-numeric:tabular-nums;
-  white-space:nowrap;color:#eee6d2;
-}
-.date{
-  margin-top:7px;font-size:13px;letter-spacing:1.8px;
-  color:#b8c5a2;text-transform:uppercase;white-space:nowrap;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding-left:5%;
+  min-width:0;
 }
 
-.celestial{display:flex;align-items:center;justify-content:center}
-.celestial svg{
-  width:100px;height:100px;overflow:visible;
-  shape-rendering:crispEdges;filter:drop-shadow(0 0 12px #f2df9e40);
+.time{
+  font-size:clamp(38px,4.6vw,63px);
+  letter-spacing:4px;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  color:#eee6d2;
 }
+
+.date{
+  margin-top:7px;
+  font-size:12px;
+  letter-spacing:1.5px;
+  color:#b8c5a2;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.celestial{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+}
+
+.celestial svg{
+  width:96px;
+  height:96px;
+  overflow:visible;
+  shape-rendering:crispEdges;
+  filter:drop-shadow(0 0 12px #f2df9e40);
+}
+
 .moon-art,.sun-art{display:none}
 .celestial.is-night .moon-art,
 .celestial.is-day .sun-art{display:block}
 
+/* VOCABULARY */
 .vocab{
-  height:145px;min-height:145px;max-height:145px;
-  overflow:hidden;border-left:1px solid #a89b7044;
-  padding-left:22px;padding-right:25px;
-  display:grid;grid-template-columns:minmax(0,1fr) 245px;
-  column-gap:28px;align-content:center;min-width:0;
+  min-width:0;
+  height:145px;
+  max-height:145px;
+  overflow:hidden;
+  border-left:1px solid #a89b7044;
+  padding:7px 15px 7px 19px;
+
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(150px,25%);
+  grid-template-rows:auto auto auto 1fr;
+  column-gap:20px;
+  align-content:center;
+  align-items:start;
 }
+
 .word{
-  grid-column:1/-1;font-size:clamp(27px,2.5vw,35px);
-  color:#f2dfb4;font-weight:bold;margin-bottom:5px;line-height:1.15;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  grid-column:1/-1;
+  grid-row:1;
+  font-size:clamp(23px,2.4vw,34px);
+  color:#f2dfb4;
+  font-weight:bold;
+  line-height:1.12;
+  margin:0 0 3px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
+
 .word-meta{
-  grid-column:1/-1;font-size:12px;margin-bottom:7px;color:#b8c5a2;
+  grid-column:1/-1;
+  grid-row:2;
+  font-size:11px;
+  line-height:1.2;
+  margin-bottom:5px;
+  color:#b8c5a2;
 }
+
 .meaning{
-  grid-column:1;font-size:17px;line-height:1.4;margin-bottom:7px;
+  grid-column:1;
+  grid-row:3;
+  font-size:clamp(13px,1.25vw,17px);
+  line-height:1.3;
+  margin:0 0 5px;
+  min-width:0;
+  overflow-wrap:break-word;
 }
-#mnemonic,#example{
-  grid-column:1;font-size:14px;line-height:1.4;margin-top:5px;
+
+#mnemonic{
+  grid-column:1;
+  grid-row:4;
 }
+
+#example{
+  grid-column:1;
+  grid-row:5;
+}
+
+#hindi{
+  grid-column:2;
+  grid-row:3;
+}
+
+#synonyms{
+  grid-column:2;
+  grid-row:4;
+}
+
+#antonyms{
+  grid-column:2;
+  grid-row:5;
+}
+
+#mnemonic,#example,#hindi,#synonyms,#antonyms{
+  min-width:0;
+  font-size:clamp(10px,1vw,13px);
+  line-height:1.3;
+  margin-top:4px;
+  overflow-wrap:break-word;
+  word-break:normal;
+  hyphens:auto;
+}
+
 #hindi,#synonyms,#antonyms{
-  grid-column:2;font-size:13px;line-height:1.4;margin-top:5px;
-  padding-left:15px;border-left:1px solid #a89b7044;color:#eee6d2;
-  overflow:hidden;overflow-wrap:anywhere;
+  border-left:1px solid #a89b7044;
+  padding-left:12px;
 }
-#hindi{grid-row:3}
-#synonyms{grid-row:4}
-#antonyms{grid-row:5}
-.vocab-label{color:#d8c99f;font-weight:normal}
-.vocab-value{color:#eee6d2}
-.meaning,#mnemonic,#example{overflow:hidden;overflow-wrap:anywhere}
-.detail b{color:#d8c99f;font-weight:normal}
 
+.vocab-label{
+  color:#d8c99f;
+  font-weight:normal;
+}
+
+.vocab-value{
+  color:#eee6d2;
+}
+
+/* BOTTOM STRIP */
 .bottom{
-  position:relative;z-index:1;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;margin-top:5px;padding-top:5px;
-  border-top:1px solid #ffffff13;font-family:Arial,sans-serif;
-  font-size:13px;min-height:22px;
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:3px;
+  padding-top:4px;
+  border-top:1px solid #ffffff13;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  min-height:23px;
 }
-.country{
-  flex:1;min-width:0;overflow:hidden;white-space:nowrap;
-  text-overflow:ellipsis;font-size:12px;color:#b8c5a2;
-}
-.controls{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.controls button{
-  width:25px;height:23px;border:1px solid #8c876c66;border-radius:5px;
-  background:#ffffff09;color:#e8d7a9;cursor:pointer;font-size:15px;
-}
-.controls button:hover{background:#ffffff20}
-.controls input{
-  width:43px;height:23px;background:#ffffff09;color:#eee6d2;
-  border:1px solid #8c876c66;border-radius:5px;text-align:center;
-  font-family:Arial,sans-serif;font-size:10px;outline:none;
-}
-.controls span{font-family:Arial,sans-serif;font-size:10px;color:#9da995}
 
+.country{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:11px;
+  color:#b8c5a2;
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+
+.controls button{
+  width:25px;
+  height:23px;
+  border:1px solid #8c876c66;
+  border-radius:5px;
+  background:#ffffff09;
+  color:#e8d7a9;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.controls button:hover{background:#ffffff20}
+
+.controls input{
+  width:43px;
+  height:23px;
+  background:#ffffff09;
+  color:#eee6d2;
+  border:1px solid #8c876c66;
+  border-radius:5px;
+  text-align:center;
+  font-size:10px;
+  outline:none;
+}
+
+.controls span{
+  font-size:10px;
+  color:#9da995;
+}
+
+/* MOBILE */
 @media(max-width:700px){
   .banner{
-    height:auto;min-height:205px;max-height:none;
-    padding:12px 13px 8px;
+    height:auto;
+    min-height:205px;
+    max-height:none;
+    padding:10px 12px 7px;
   }
+
   .layout{
-    grid-template-columns:1fr;gap:13px;
-    height:auto;min-height:unset;max-height:none;overflow:visible;
+    grid-template-columns:1fr;
+    gap:10px;
+    height:auto;
+    overflow:visible;
   }
-  .clock-section{align-items:center;padding:5px 0}
-  .time{font-size:32px;letter-spacing:3px}
-  .date{font-size:8px;letter-spacing:1px}
+
+  .clock-section{
+    align-items:center;
+    padding:5px 0;
+  }
+
+  .time{
+    font-size:32px;
+    letter-spacing:3px;
+  }
+
+  .date{
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
   .celestial{
-    position:absolute;top:0;right:4px;opacity:.8;pointer-events:none;
+    position:absolute;
+    top:0;
+    right:4px;
+    opacity:.8;
+    pointer-events:none;
   }
-  .celestial svg{width:40px;height:40px}
+
+  .celestial svg{
+    width:40px;
+    height:40px;
+  }
+
   .vocab{
-    height:145px;min-height:145px;max-height:145px;
-    grid-template-columns:1fr;border-left:none;
-    border-top:1px solid #a89b7044;padding:12px 0 0;
+    height:auto;
+    max-height:none;
+    min-height:0;
+    overflow:visible;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    border-left:none;
+    border-top:1px solid #a89b7044;
+    padding:12px 0 5px;
+    gap:4px;
   }
-  .word,.word-meta,.meaning,#mnemonic,#example,
-  #hindi,#synonyms,#antonyms{grid-column:1;grid-row:auto}
+
+  .word,.word-meta,.meaning,
+  #mnemonic,#example,#hindi,#synonyms,#antonyms{
+    grid-column:1;
+    grid-row:auto;
+  }
+
   .word{font-size:21px}
   .meaning{font-size:12px}
+
   #mnemonic,#example,#hindi,#synonyms,#antonyms{
-    font-size:10px;border-left:none;padding-left:0;
+    font-size:10px;
+    border-left:none;
+    padding-left:0;
   }
-  .bottom{flex-wrap:wrap;gap:8px;margin-top:5px;padding-top:5px}
-  .country{flex-basis:100%;font-size:9px}
+
+  .bottom{
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:5px;
+    padding-top:5px;
+  }
+
+  .country{
+    flex-basis:100%;
+    font-size:9px;
+  }
+
   .controls{justify-content:flex-end}
 }
+
 </style>
 </head>
 
