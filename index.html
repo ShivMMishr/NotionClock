@@ -11,8 +11,9 @@
 body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
 
 .banner{
-  width:100%;min-height:145px;position:relative;overflow:hidden;
-  padding:12px 22px 7px;border:1px solid #756e53;border-radius:13px;
+  width:100%;height:205px;min-height:205px;max-height:205px;
+  position:relative;overflow:hidden;padding:12px 22px 7px;
+  border:1px solid #756e53;border-radius:13px;
   background:linear-gradient(110deg,#19231f,#292722);
   box-shadow:inset 0 1px #ffffff15,0 7px 24px #0003;
 }
@@ -23,13 +24,13 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
 .layout{
   position:relative;z-index:1;
   display:grid;grid-template-columns:30% 12% 58%;
-  align-items:center;min-height:112px;
+  align-items:center;height:155px;min-height:155px;max-height:155px;
+  overflow:hidden;
 }
 
-/* CLOCK */
 .clock-section{
   display:flex;flex-direction:column;align-items:flex-start;
-  justify-content:center;padding-left:5%;
+  justify-content:center;padding-left:5%;min-width:0;
 }
 .time{
   font-size:clamp(46px,4.6vw,63px);letter-spacing:5px;
@@ -41,7 +42,6 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
   color:#b8c5a2;text-transform:uppercase;white-space:nowrap;
 }
 
-/* SUN AND MOON */
 .celestial{display:flex;align-items:center;justify-content:center}
 .celestial svg{
   width:100px;height:100px;overflow:visible;
@@ -51,42 +51,40 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
 .celestial.is-night .moon-art,
 .celestial.is-day .sun-art{display:block}
 
-/* VOCABULARY */
 .vocab{
-  border-left:1px solid #a89b7044;
+  height:145px;min-height:145px;max-height:145px;
+  overflow:hidden;border-left:1px solid #a89b7044;
   padding-left:22px;padding-right:25px;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 245px;
-  column-gap:28px;align-items:start;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) 245px;
+  column-gap:28px;align-content:center;min-width:0;
 }
-
 .word{
   grid-column:1/-1;font-size:clamp(27px,2.5vw,35px);
   color:#f2dfb4;font-weight:bold;margin-bottom:5px;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .word-meta{
   grid-column:1/-1;font-size:12px;margin-bottom:7px;color:#b8c5a2;
 }
 .meaning{
-  grid-column:1;font-size:17px;line-height:1.5;margin-bottom:7px;
+  grid-column:1;font-size:17px;line-height:1.4;margin-bottom:7px;
 }
 #mnemonic,#example{
-  grid-column:1;font-size:14px;line-height:1.5;margin-top:5px;
+  grid-column:1;font-size:14px;line-height:1.4;margin-top:5px;
 }
 #hindi,#synonyms,#antonyms{
-  grid-column:2;grid-row:auto;
-  font-size:13px;line-height:1.5;margin-top:5px;
-  padding-left:15px;border-left:1px solid #a89b7044;
-  color:#eee6d2;
+  grid-column:2;font-size:13px;line-height:1.4;margin-top:5px;
+  padding-left:15px;border-left:1px solid #a89b7044;color:#eee6d2;
+  overflow:hidden;overflow-wrap:anywhere;
 }
 #hindi{grid-row:3}
 #synonyms{grid-row:4}
 #antonyms{grid-row:5}
 .vocab-label{color:#d8c99f;font-weight:normal}
 .vocab-value{color:#eee6d2}
+.meaning,#mnemonic,#example{overflow:hidden;overflow-wrap:anywhere}
 .detail b{color:#d8c99f;font-weight:normal}
 
-/* BOTTOM */
 .bottom{
   position:relative;z-index:1;display:flex;align-items:center;
   justify-content:space-between;gap:15px;margin-top:5px;padding-top:5px;
@@ -110,10 +108,15 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
 }
 .controls span{font-family:Arial,sans-serif;font-size:10px;color:#9da995}
 
-/* MOBILE */
 @media(max-width:700px){
-  .banner{padding:12px 13px 8px;min-height:unset}
-  .layout{grid-template-columns:1fr;gap:13px;min-height:unset}
+  .banner{
+    height:auto;min-height:205px;max-height:none;
+    padding:12px 13px 8px;
+  }
+  .layout{
+    grid-template-columns:1fr;gap:13px;
+    height:auto;min-height:unset;max-height:none;overflow:visible;
+  }
   .clock-section{align-items:center;padding:5px 0}
   .time{font-size:32px;letter-spacing:3px}
   .date{font-size:8px;letter-spacing:1px}
@@ -122,6 +125,7 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
   }
   .celestial svg{width:40px;height:40px}
   .vocab{
+    height:145px;min-height:145px;max-height:145px;
     grid-template-columns:1fr;border-left:none;
     border-top:1px solid #a89b7044;padding:12px 0 0;
   }
@@ -153,16 +157,12 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
     <span class="star" style="top:78%;left:30%">·</span>
     <span class="star" style="top:70%;left:70%;font-size:8px">✧</span>
     <span class="star" style="top:83%;left:88%">✦</span>
-    <span class="star" style="top:48%;left:15%;font-size:6px">·</span>
-
-    <!-- Stars kept in the empty far-right area -->
     <span class="star" style="top:12%;right:2%;font-size:8px">✦</span>
     <span class="star" style="top:82%;right:5%;font-size:7px">✧</span>
     <span class="star" style="top:48%;right:1%;font-size:6px">·</span>
   </div>
 
   <div class="layout">
-
     <div class="clock-section">
       <div class="time" id="time">00:00:00</div>
       <div class="date" id="date">Loading date</div>
@@ -207,7 +207,6 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
       <div id="synonyms"></div>
       <div id="antonyms"></div>
     </div>
-
   </div>
 
   <div class="bottom">
@@ -223,9 +222,9 @@ body{margin:0;background:transparent;color:#eee6d2;font-family:Georgia,serif}
 </div>
 
 <script>
-/* CLOCK */
 const zone="Asia/Kolkata";
 
+/* CLOCK */
 function updateClock(){
   const now=new Date();
   document.getElementById("time").textContent=
@@ -243,7 +242,7 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,1000);
 
-/* MOON AT NIGHT, SUN DURING DAY */
+/* SUN AND MOON */
 const celestial=document.getElementById("celestial");
 
 function updateCelestial(){
@@ -262,11 +261,7 @@ function updateCelestial(){
 updateCelestial();
 setInterval(updateCelestial,60000);
 
-/*
-VOCABULARY FORMAT:
-[word, pronunciation, meaning, memory, example, Hindi, synonyms, antonyms]
-*/
-
+/* VOCABULARY COLLECTION */
 const words=[
 ["Epiphany","/ɪˈpɪfəni/ · noun","A sudden, profound realisation or moment of clarity.","Imagine a light suddenly switching on in your mind.","The passage led me to an epiphany about human ambition.","अचानक बोध · गहरी अनुभूति","Realisation, revelation, insight","Confusion, ignorance"],
 ["Epistemology","/ɪˌpɪstəˈmɒlədʒi/ · noun","The branch of philosophy concerned with knowledge and how we know things.","Episteme = knowledge; -ology = study.","The author questions the epistemology behind scientific certainty.","ज्ञानमीमांसा","Theory of knowledge","—"],
@@ -407,8 +402,9 @@ const words=[
 ["Zealous","/ˈzeləs/ · adjective","Showing great energy and enthusiasm for a cause.","Passionate commitment.","The zealous campaigners worked tirelessly for reform.","उत्साही · जोशीला","Passionate, fervent, devoted","Indifferent, apathetic"]
 ];
 
-/* DISPLAY WORD */
+/* DISPLAY VOCABULARY */
 let currentWord=0;
+let lastRandomWord=-1;
 
 function setEntry(id,label,value){
   const el=document.getElementById(id);
@@ -446,18 +442,37 @@ function showWord(index){
   document.getElementById("jump").value=index+1;
 }
 
+function showRandomWord(){
+  if(words.length<2)return;
+
+  let next;
+  do{
+    next=Math.floor(Math.random()*words.length);
+  }while(next===lastRandomWord);
+
+  lastRandomWord=next;
+  showWord(next);
+}
+
 document.getElementById("previous").addEventListener("click",()=>{
   showWord((currentWord-1+words.length)%words.length);
 });
+
 document.getElementById("next").addEventListener("click",()=>{
   showWord((currentWord+1)%words.length);
 });
+
 document.getElementById("jump").addEventListener("change",e=>{
   const n=Number(e.target.value);
-  if(Number.isInteger(n)&&n>=1&&n<=words.length)showWord(n-1);
-  else e.target.value=currentWord+1;
+  if(Number.isInteger(n)&&n>=1&&n<=words.length){
+    showWord(n-1);
+  }else{
+    e.target.value=currentWord+1;
+  }
 });
-showWord(0);
+
+showRandomWord();
+setInterval(showRandomWord,60000);
 
 /* COUNTRY FACTS — NEW FACT EVERY MINUTE */
 const places=[
@@ -484,6 +499,7 @@ const places=[
 ];
 
 let lastPlace=-1;
+
 function changeCountry(){
   let next;
   do{next=Math.floor(Math.random()*places.length)}
@@ -494,6 +510,7 @@ function changeCountry(){
   document.getElementById("country").textContent=
     country+" · "+capital+" — "+fact;
 }
+
 changeCountry();
 setInterval(changeCountry,60000);
 </script>
